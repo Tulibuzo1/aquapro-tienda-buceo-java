@@ -1,0 +1,83 @@
+@baseUrl = http://localhost:8080/api
+
+### 1. Listar todos los productos
+GET {{baseUrl}}/productos
+
+### 2. Filtrar productos por categoría
+GET {{baseUrl}}/productos?categoria=Reguladores
+
+### 3. Buscar producto por ID
+GET {{baseUrl}}/productos/1
+
+### 4. Crear un nuevo producto
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+  "nombre": "Chaleco Compensador Hydros Pro",
+  "marca": "Scubapro",
+  "categoria": "Accesorios",
+  "talle": "M",
+  "descripcion": "Chaleco modular de Monprene de secado rápido y arnés ergonómico.",
+  "imagenUrl": "",
+  "precio": 720000,
+  "stock": 5
+}
+
+### 5. Actualizar un producto existente
+PUT {{baseUrl}}/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Máscara Big Eyes Evolution",
+  "marca": "Cressi",
+  "categoria": "Máscaras",
+  "talle": "Único",
+  "descripcion": "Cristales inclinados de gran ángulo visual y falda de silicona hipoalergénica.",
+  "imagenUrl": "/images/mascara_buceo_white_1796066591169.jpg",
+  "precio": 89000,
+  "stock": 10
+}
+
+### 6. Actualizar solo el stock de un producto
+PATCH {{baseUrl}}/productos/1/stock?stock=14
+
+### 7. Eliminar un producto (ajustar ID si corresponde)
+DELETE {{baseUrl}}/productos/6
+
+### 8. Listar clientes
+GET {{baseUrl}}/clientes
+
+### 9. Crear un cliente
+POST {{baseUrl}}/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Sofía Pereyra",
+  "email": "sofia.dive@email.com",
+  "nivelCertificacion": "RESCUE_DIVER"
+}
+
+### 10. Crear un pedido (valida stock y descuenta automáticamente)
+POST {{baseUrl}}/pedidos
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 4, "cantidad": 1 }
+  ]
+}
+
+### 11. Listar todos los pedidos
+GET {{baseUrl}}/pedidos
+
+### 12. Historial de pedidos de un cliente
+GET {{baseUrl}}/clientes/1/pedidos
+
+### 13. Cambiar estado de un pedido
+PATCH {{baseUrl}}/pedidos/1/estado?estado=ENVIADO
+
+### 14. Anular un pedido (devuelve el stock automáticamente)
+PATCH {{baseUrl}}/pedidos/1/cancelar
